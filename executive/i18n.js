@@ -16,7 +16,7 @@
 
   const DE = {
     'Start with these three': 'Drei Projekte für den Einstieg',
-    'SkeinDB, a pre-1.0 database engine with a peer-reviewed paper and CI-measured replication results. Wardex, a released, self-hosted XDR platform (v1.1.0). MushBloom, an iOS app published on the App Store.': 'SkeinDB, eine Datenbank-Engine vor Version 1.0 mit begutachtetem Paper und in CI gemessenen Replikationsergebnissen. Wardex, eine veröffentlichte, selbst gehostete XDR-Plattform (v1.1.0). MushBloom, eine iOS-App im App Store.',
+    'SkeinDB, a pre-1.0 database engine with a preprint paper and CI-measured replication results. Wardex, a released, self-hosted XDR platform (v1.1.0). MushBloom, an iOS app published on the App Store.': 'SkeinDB, eine Datenbank-Engine vor Version 1.0 mit einem Preprint und in CI gemessenen Replikationsergebnissen. Wardex, eine veröffentlichte, selbst gehostete XDR-Plattform (v1.1.0). MushBloom, eine iOS-App im App Store.',
     'The operator pages cover architecture and operating surfaces for SkeinDB, Wardex and NexusFS, with benchmark numbers only where they have been measured and published. The full operator view has the rest of the technical portfolio.': 'Die Operator-Seiten beschreiben Architektur und Betrieb von SkeinDB, Wardex und NexusFS, mit Messwerten nur dort, wo sie gemessen und veröffentlicht sind. Die vollständige Operator-Ansicht (auf Englisch) enthält den Rest des technischen Portfolios.',
     'Reliable IT services and applied research.': 'IT-Services verantworten. Forschung voranbringen.',
     'For a job opportunity, please include the role, the working arrangement and a short description of the work. LinkedIn works well for a first introduction.': 'Bei Stellenangeboten helfen Angaben zu Position, Aufgaben, Arbeitsmodell und Ansprechpartner. Für einen ersten Kontakt eignet sich auch LinkedIn.',
@@ -214,7 +214,7 @@
     'Delivery and account ownership': 'Delivery- und Kundenverantwortung',
     'I have run enterprise services end to end. That meant SLAs and escalations for a global investment bank, two international telecoms carriers and a large IT services provider. On the presales side I built solution designs and bids for a global car maker, a multinational chemicals group, a German insurer and a European bank, plus infrastructure projects for a European retail group and a global insurance broker.': 'Enterprise-Services habe ich durchgängig verantwortet: SLAs und Eskalationen für eine global tätige Investmentbank, zwei internationale Telekommunikationsanbieter und einen großen IT-Dienstleister. Im Presales kamen Solution Designs und Angebote für einen globalen Automobilhersteller, einen multinationalen Chemiekonzern, einen deutschen Versicherer und eine europäische Bank dazu, außerdem Infrastrukturprojekte für eine europäische Handelsgruppe und einen global tätigen Versicherungsmakler.',
     'Research and engineering': 'Forschung und Engineering',
-    'I also publish peer-reviewed work on cyber risk, systems security and database systems, and I build the systems behind it: a database engine, an XDR platform, an evidence engine for edge telemetry, and a set of shipped iOS and macOS apps.': 'Daneben veröffentliche ich peer-reviewte Arbeiten zu Cyber-Risiko, Systemsicherheit und Datenbanksystemen und entwickle die zugehörigen Systeme: eine Datenbank-Engine, eine XDR-Plattform, eine Evidence-Engine für Edge-Telemetrie sowie mehrere veröffentlichte iOS- und macOS-Apps.',
+    'I also publish research on cyber risk and systems security (journal articles) and on database systems (preprint), and I build the systems behind it: a database engine, an XDR platform, an evidence engine for edge telemetry, and a set of shipped iOS and macOS apps.': 'Daneben veröffentliche ich Forschung zu Cyber-Risiko und Systemsicherheit (Fachartikel) und zu Datenbanksystemen (Preprint) und entwickle die zugehörigen Systeme: eine Datenbank-Engine, eine XDR-Plattform, eine Evidence-Engine für Edge-Telemetrie sowie mehrere veröffentlichte iOS- und macOS-Apps.',
     'Understand the problem first': 'Erst das Problem klären',
     'Work out which parts are requirements and which are assumptions, before quoting a solution or a price.': 'Bevor ich eine Lösung oder einen Preis zusage, trenne ich sauber zwischen dem, was gefordert ist, und dem, was wir bislang nur annehmen.',
     'Design for how it will be run': 'Für den Betrieb bauen',
@@ -245,12 +245,12 @@
     'Literature synthesis, experimental design, academic writing, peer review, and explicit limits on what a prototype proves.':
       'Literaturarbeit, Versuchsdesign, wissenschaftliches Schreiben, Peer Review und die klare Grenze dessen, was ein Prototyp belegt.',
     'Numbers from the job': 'Belegte Zahlen',
-    'Won enterprise solution deals': 'Gewonnene Enterprise-Abschlüsse',
+    'Enterprise solution bids': 'Enterprise-Angebote',
     'Lead Deal Architect and presales project manager at Getronics Germany. I wrote the architecture, cost, risk and governance concepts for DAX-listed and international corporate accounts.': 'Lead Deal Architect und Presales-Projektmanager bei Getronics Germany. Ich habe die Architektur-, Kosten-, Risiko- und Governance-Konzepte für DAX-notierte und internationale Konzernkunden erstellt.',
-    'Profit on a service portfolio': 'Profit auf einem Serviceportfolio',
-    'Account & Service Delivery Manager at NSC Global, alongside +€600K additional monthly billing volume and a £3M monthly revenue account base.':
-      'Als Account & Service Delivery Manager bei NSC Global, zusammen mit 600 Tsd. € zusätzlichem monatlichem Abrechnungsvolumen und einem Kundenstamm von 3 Mio. £ Monatsumsatz.',
-    'Specialists in a D-A-CH team': 'Spezialisten in einem D-A-CH-Team',
+    'Managed-service account portfolio': 'Managed-Service-Kundenportfolio',
+    'Account & Service Delivery Manager at NSC Global.':
+      'Account & Service Delivery Manager bei NSC Global.',
+    'Team leadership across three countries': 'Teamführung in drei Ländern',
     'Manager GIS D-A-CH. Resource planning, escalations, process improvement, and a training framework for stable service transitions.': 'Manager GIS D-A-CH. Ressourcenplanung, Eskalationen, Prozessverbesserung und ein Schulungsrahmen für stabile Service-Übergänge.',
     'Servers and clients, four countries': 'Server und Clients, vier Länder',
     'Sole administrator of the complete IT infrastructure at ALTEC Solartechnik, including 3rd-level support and rollout planning.':
@@ -273,9 +273,7 @@
     /* ---- experience page ---- */
     'Fifteen years of services that had to run.': 'Fünfzehn Jahre Services, die laufen mussten.',
     'Largest account base': 'Größter Kundenstamm',
-    '£3M monthly revenue': '3 Mio. £ Monatsumsatz',
     'Team leadership': 'Teamführung',
-    '16 specialists, D-A-CH': '16 Spezialisten, D-A-CH',
     'Current role': 'Aktuelle Rolle',
     'IT Administrator, nursIT': 'IT-Administrator, nursIT',
     'Current work': 'Aktuelle Tätigkeit',
@@ -287,7 +285,8 @@
       'FHIR R4, SQL und REST-Integrationslogik sowie Test-, Release- und Kundenkoordination.',
     'healthcare interop': 'Healthcare-Interoperabilität',
     'application support': 'Application Support',
-    'Independent, Sri Lanka': 'Eigenständig, Sri Lanka',
+    'not enrolled': 'keine Einschreibung',
+    'Independent': 'Eigenständig',
     'Focused academic phase Apr 2025 – Jan 2026; continued alongside employment since.':
       'Akademische Schwerpunktphase Apr 2025 – Jan 2026; seitdem berufsbegleitend fortgeführt.',
     'MPhil preparation in cybersecurity and malware classification, alongside the B.Sc. Computer Science (completed August 2026, GPA 3.91, summa cum laude).':
@@ -315,8 +314,8 @@
       'Cybersecurity, Network Defence, Ethical Hacking, digitale Forensik und Cloud-/IT-Support.',
     'Lead Deal Architect / Presales Project Manager': 'Lead Deal Architect / Presales-Projektmanager',
     'Enterprise IT services': 'Enterprise-IT-Services',
-    'Enterprise solutions and bid architecture for DAX-listed and international corporate accounts; won projects representing more than €40M in revenue.':
-      'Enterprise-Lösungen und Angebotsarchitektur für DAX-notierte und internationale Konzernkunden; gewonnene Projekte mit über 40 Mio. € Umsatz.',
+    'Enterprise solutions and bid architecture for DAX-listed and international corporate accounts.':
+      'Enterprise-Lösungen und Angebotsarchitektur für DAX-notierte und internationale Konzernkunden.',
     'Led presales, solution design and proposal projects from qualification through to award.':
       'Leitung von Presales-, Solution-Design- und Angebotsprojekten von der Qualifizierung bis zum Zuschlag.',
     'Architecture, cost, risk and governance concepts, including customer presentations at decision level.':
@@ -335,8 +334,8 @@
       'Budget-, Risiko-, Ressourcen- und Finanzcontrolling mit früher Eskalation.',
     'European retail · Industrial engineering · Automotive · Global insurance broking':
       'Europäischer Handel · Industrietechnik · Automotive · Globales Versicherungsmakler-Geschäft',
-    'Led 16 technical specialists across Germany, Austria and Switzerland.':
-      'Führung von 16 technischen Spezialisten in Deutschland, Österreich und der Schweiz.',
+    'Led a team of technical specialists across Germany, Austria and Switzerland.':
+      'Führung eines Teams technischer Spezialisten in Deutschland, Österreich und der Schweiz.',
     'Resource planning, escalation handling and process optimisation in infrastructure and field service.':
       'Ressourcenplanung, Eskalationsbearbeitung und Prozessoptimierung in Infrastruktur und Field Service.',
     'Built a training and development framework for delivery quality and stable transitions.':
@@ -407,15 +406,15 @@
     'Summa cum laude · GPA 3.91 / 4.0': 'Summa cum laude · GPA 3,91 / 4,0',
     'Research track': 'Forschungsschwerpunkt',
     'Cybersecurity, MPhil prep': 'Cybersecurity, MPhil-Vorbereitung',
-    '14 held': '14 vorhanden',
+    '13 + 1 course': '13 + 1 Kurs',
     'Degrees and research preparation': 'Abschlüsse und Forschungsvorbereitung',
     'Current and completed academic work, most recent first.': 'Laufende und abgeschlossene akademische Arbeit, neueste zuerst.',
     'University of the People, Pasadena, California · completed.':
       'University of the People, Pasadena, Kalifornien · abgeschlossen.',
-    'Pre-doctoral research preparation — Cybersecurity (MPhil track)':
-      'Prädoktorale Forschungsvorbereitung — Cybersecurity (MPhil)',
-    'General Sir John Kotelawala Defence University, Sri Lanka. Research synopsis and topic development on malware classification with machine learning: literature review, static and dynamic feature engineering, model training, and evaluation for robustness and concept drift.':
-      'General Sir John Kotelawala Defence University, Sri Lanka. Forschungssynopse und Themenentwicklung zur Malware-Klassifikation mit maschinellem Lernen: Literaturarbeit, statische und dynamische Feature-Entwicklung, Modelltraining sowie Evaluation auf Robustheit und Concept Drift.',
+    'Independent research — cybersecurity':
+      'Unabhängige Forschung — Cybersecurity',
+    'Not enrolled in a degree programme. Research synopsis and topic development on malware classification with machine learning: literature review, static and dynamic feature engineering, model training, and evaluation for robustness and concept drift.':
+      'Keine Einschreibung in einen Studiengang. Forschungssynopse und Themenentwicklung zur Malware-Klassifikation mit maschinellem Lernen: Literaturarbeit, statische und dynamische Feature-Entwicklung, Modelltraining sowie Evaluation auf Robustheit und Concept Drift.',
     'A.S. Computer Science': 'A.S. Informatik',
     'High Honors': 'High Honors',
     'B.A. Business Administration': 'B.A. Betriebswirtschaft',
@@ -536,8 +535,8 @@
     'Analysis tool': 'Analyse-Tool',
     'German-language violin tuner with A=442 Hz, pure-fifth checks, reference tones and on-device microphone analysis.':
       'Deutschsprachiges Geigenstimmgerät mit A=442 Hz, Quintenreinheit-Prüfung, Referenztönen und lokaler Mikrofonanalyse.',
-    'Local trading scanner with out-of-sample-gated recommendations, risk sizing, live TP/SL tracking and an HTML dashboard.':
-      'Lokaler Trading-Scanner mit Out-of-Sample-geprüften Empfehlungen, Risikogrößenbestimmung, Live-TP/SL-Tracking und HTML-Dashboard.',
+    'Local trading scanner for personal research with out-of-sample-gated signals, risk sizing, live TP/SL tracking and an HTML dashboard. Not investment advice.':
+      'Lokaler Trading-Scanner für eigene Recherche mit Out-of-Sample-geprüften Signalen, Risikogrößenbestimmung, Live-TP/SL-Tracking und HTML-Dashboard. Keine Anlageberatung.',
     'Game · iOS': 'Spiel · iOS',
     'Game · Web': 'Spiel · Web',
     'Post-apocalyptic survival strategy with progression systems, dynamic events and escalating pressure.':
@@ -603,8 +602,8 @@
     'Message': 'Nachricht',
     'Role, research, or project question': 'Rolle, Forschung oder Projektfrage',
     'Leave empty': 'Leer lassen',
-    'Your message goes straight to my inbox. If delivery fails it stays in the form so nothing is lost. See the':
-      'Ihre Nachricht geht direkt in mein Postfach. Falls der Versand fehlschlägt, bleibt sie im Formular stehen, damit nichts verloren geht. Siehe die',
+    'Your message is sent to my inbox via the form service Formspree. If delivery fails it stays in the form so nothing is lost. See the':
+      'Ihre Nachricht wird über den Formulardienst Formspree an mein Postfach gesendet. Falls der Versand fehlschlägt, bleibt sie im Formular stehen, damit nichts verloren geht. Siehe die',
     'Message delivery failed. Your text is still in the form — please try again in a moment, or reach me on':
       'Zustellung fehlgeschlagen. Ihr Text steht noch im Formular — bitte versuchen Sie es gleich noch einmal oder erreichen Sie mich über',
     'privacy notice': 'Datenschutzhinweis',
@@ -629,7 +628,7 @@
   const PAGE_META = {
     'profile.html': {
       title: 'Berufsprofil — Michél Nguyen',
-      description: 'Berufsprofil von Michél Nguyen: mehr als 15 Jahre IT-Service-Management, Projektmanagement und Presales, dazu begutachtete Informatikforschung.'
+      description: 'Berufsprofil von Michél Nguyen: mehr als 15 Jahre IT-Service-Management, Projektmanagement und Presales, dazu Informatikforschung (Fachartikel und Preprints).'
     },
     'experience.html': {
       title: 'Werdegang — Michél Nguyen',
@@ -653,7 +652,7 @@
     },
     'index.html': {
       title: 'Michél Nguyen — IT-Service-Management und angewandte Forschung',
-      description: 'Michél Nguyen: mehr als 15 Jahre IT-Service-Management und Projektmanagement, dazu begutachtete Informatikforschung und 20 öffentliche Projekte.'
+      description: 'Michél Nguyen: mehr als 15 Jahre IT-Service-Management und Projektmanagement, dazu Informatikforschung (Fachartikel und Preprints) und 20 öffentliche Projekte.'
     }
   };
 
