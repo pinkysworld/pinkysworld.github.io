@@ -124,7 +124,6 @@
     'Content-addressed': 'Content-Addressed',
     'Differential privacy': 'Differential Privacy',
     'Policy engine': 'Policy Engine',
-    'On-device AI': 'On-Device-KI',
     'Merkle frontier': 'Merkle-Frontier',
     'SkeinDB deep dive ↗': 'SkeinDB Deep Dive ↗',
     'Wardex deep dive ↗': 'Wardex Deep Dive ↗',
@@ -521,8 +520,8 @@
     'macOS application': 'macOS-Anwendung',
     'Private photo decluttering for iPhone. Duplicates, screenshots and bursts are detected entirely on-device.':
       'Private Foto-Bereinigung für das iPhone. Duplikate, Screenshots und Serienbilder werden vollständig auf dem Gerät erkannt.',
-    'Mushroom cultivation companion with strain guides, grow journals, AI contamination scans and PDF export.':
-      'Begleit-App für die Pilzzucht mit Strain-Guides, Grow-Journalen, KI-Kontaminationsscans und PDF-Export.',
+    'Mushroom cultivation companion with strain guides, grow journals, a photo check for contamination signs (colour and texture heuristics) and PDF export.':
+      'Begleit-App für die Pilzzucht mit Strain-Guides, Grow-Journalen, Foto-Check auf Kontaminationsmerkmale (Farb- und Texturheuristik) und PDF-Export.',
     'Plant propagation tracker with rooting forecasts, visual journals, weather context, reminders and exportable records.':
       'Tracker für Pflanzenvermehrung mit Bewurzelungsprognosen, visuellen Journalen, Wetterbezug, Erinnerungen und exportierbaren Aufzeichnungen.',
     'Pomodoro and deep-work timer with streak systems, widgets and lightweight productivity insights.':
