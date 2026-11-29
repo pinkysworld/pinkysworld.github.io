@@ -214,7 +214,7 @@
     'Delivery and account ownership': 'Delivery- und Kundenverantwortung',
     'I have run enterprise services end to end. That meant SLAs and escalations for a global investment bank, two international telecoms carriers and a large IT services provider. On the presales side I built solution designs and bids for a global car maker, a multinational chemicals group, a German insurer and a European bank, plus infrastructure projects for a European retail group and a global insurance broker.': 'Enterprise-Services habe ich durchgängig verantwortet: SLAs und Eskalationen für eine global tätige Investmentbank, zwei internationale Telekommunikationsanbieter und einen großen IT-Dienstleister. Im Presales kamen Solution Designs und Angebote für einen globalen Automobilhersteller, einen multinationalen Chemiekonzern, einen deutschen Versicherer und eine europäische Bank dazu, außerdem Infrastrukturprojekte für eine europäische Handelsgruppe und einen global tätigen Versicherungsmakler.',
     'Research and engineering': 'Forschung und Engineering',
-    'I also publish research on cyber risk and systems security (journal articles) and on database systems (preprint), and I build the systems behind it: a database engine, an XDR platform, an evidence engine for edge telemetry, and a set of shipped iOS and macOS apps.': 'Daneben veröffentliche ich Forschung zu Cyber-Risiko und Systemsicherheit (Fachartikel) und zu Datenbanksystemen (Preprint) und entwickle die zugehörigen Systeme: eine Datenbank-Engine, eine XDR-Plattform, eine Evidence-Engine für Edge-Telemetrie sowie mehrere veröffentlichte iOS- und macOS-Apps.',
+    'I also publish peer-reviewed work on cyber risk and systems security, a preprint on database systems, and I build the systems behind it: a database engine, an XDR platform, an evidence engine for edge telemetry, and a set of shipped iOS and macOS apps.': 'Daneben veröffentliche ich peer-reviewte Arbeiten zu Cyber-Risiko und Systemsicherheit, einen Preprint zu Datenbanksystemen und entwickle die zugehörigen Systeme: eine Datenbank-Engine, eine XDR-Plattform, eine Evidence-Engine für Edge-Telemetrie sowie mehrere veröffentlichte iOS- und macOS-Apps.',
     'Understand the problem first': 'Erst das Problem klären',
     'Work out which parts are requirements and which are assumptions, before quoting a solution or a price.': 'Bevor ich eine Lösung oder einen Preis zusage, trenne ich sauber zwischen dem, was gefordert ist, und dem, was wir bislang nur annehmen.',
     'Design for how it will be run': 'Für den Betrieb bauen',
@@ -245,12 +245,12 @@
     'Literature synthesis, experimental design, academic writing, peer review, and explicit limits on what a prototype proves.':
       'Literaturarbeit, Versuchsdesign, wissenschaftliches Schreiben, Peer Review und die klare Grenze dessen, was ein Prototyp belegt.',
     'Numbers from the job': 'Belegte Zahlen',
-    'Enterprise solution bids': 'Enterprise-Angebote',
+    'Won enterprise solution deals': 'Gewonnene Enterprise-Abschlüsse',
     'Lead Deal Architect and presales project manager at Getronics Germany. I wrote the architecture, cost, risk and governance concepts for DAX-listed and international corporate accounts.': 'Lead Deal Architect und Presales-Projektmanager bei Getronics Germany. Ich habe die Architektur-, Kosten-, Risiko- und Governance-Konzepte für DAX-notierte und internationale Konzernkunden erstellt.',
-    'Managed-service account portfolio': 'Managed-Service-Kundenportfolio',
-    'Account & Service Delivery Manager at NSC Global.':
-      'Account & Service Delivery Manager bei NSC Global.',
-    'Team leadership across three countries': 'Teamführung in drei Ländern',
+    'Profit on a service portfolio': 'Profit auf einem Serviceportfolio',
+    'Account & Service Delivery Manager at NSC Global, alongside +€600K additional monthly billing volume and a £3M monthly revenue account base.':
+      'Als Account & Service Delivery Manager bei NSC Global, zusammen mit 600 Tsd. € zusätzlichem monatlichem Abrechnungsvolumen und einem Kundenstamm von 3 Mio. £ Monatsumsatz.',
+    'Specialists in a D-A-CH team': 'Spezialisten in einem D-A-CH-Team',
     'Manager GIS D-A-CH. Resource planning, escalations, process improvement, and a training framework for stable service transitions.': 'Manager GIS D-A-CH. Ressourcenplanung, Eskalationen, Prozessverbesserung und ein Schulungsrahmen für stabile Service-Übergänge.',
     'Servers and clients, four countries': 'Server und Clients, vier Länder',
     'Sole administrator of the complete IT infrastructure at ALTEC Solartechnik, including 3rd-level support and rollout planning.':
@@ -273,7 +273,9 @@
     /* ---- experience page ---- */
     'Fifteen years of services that had to run.': 'Fünfzehn Jahre Services, die laufen mussten.',
     'Largest account base': 'Größter Kundenstamm',
+    '£3M monthly revenue': '3 Mio. £ Monatsumsatz',
     'Team leadership': 'Teamführung',
+    '16 specialists, D-A-CH': '16 Spezialisten, D-A-CH',
     'Current role': 'Aktuelle Rolle',
     'IT Administrator, nursIT': 'IT-Administrator, nursIT',
     'Current work': 'Aktuelle Tätigkeit',
@@ -314,8 +316,8 @@
       'Cybersecurity, Network Defence, Ethical Hacking, digitale Forensik und Cloud-/IT-Support.',
     'Lead Deal Architect / Presales Project Manager': 'Lead Deal Architect / Presales-Projektmanager',
     'Enterprise IT services': 'Enterprise-IT-Services',
-    'Enterprise solutions and bid architecture for DAX-listed and international corporate accounts.':
-      'Enterprise-Lösungen und Angebotsarchitektur für DAX-notierte und internationale Konzernkunden.',
+    'Enterprise solutions and bid architecture for DAX-listed and international corporate accounts; won projects representing more than €40M in revenue.':
+      'Enterprise-Lösungen und Angebotsarchitektur für DAX-notierte und internationale Konzernkunden; gewonnene Projekte mit über 40 Mio. € Umsatz.',
     'Led presales, solution design and proposal projects from qualification through to award.':
       'Leitung von Presales-, Solution-Design- und Angebotsprojekten von der Qualifizierung bis zum Zuschlag.',
     'Architecture, cost, risk and governance concepts, including customer presentations at decision level.':
@@ -334,8 +336,8 @@
       'Budget-, Risiko-, Ressourcen- und Finanzcontrolling mit früher Eskalation.',
     'European retail · Industrial engineering · Automotive · Global insurance broking':
       'Europäischer Handel · Industrietechnik · Automotive · Globales Versicherungsmakler-Geschäft',
-    'Led a team of technical specialists across Germany, Austria and Switzerland.':
-      'Führung eines Teams technischer Spezialisten in Deutschland, Österreich und der Schweiz.',
+    'Led 16 technical specialists across Germany, Austria and Switzerland.':
+      'Führung von 16 technischen Spezialisten in Deutschland, Österreich und der Schweiz.',
     'Resource planning, escalation handling and process optimisation in infrastructure and field service.':
       'Ressourcenplanung, Eskalationsbearbeitung und Prozessoptimierung in Infrastruktur und Field Service.',
     'Built a training and development framework for delivery quality and stable transitions.':
@@ -628,7 +630,7 @@
   const PAGE_META = {
     'profile.html': {
       title: 'Berufsprofil — Michél Nguyen',
-      description: 'Berufsprofil von Michél Nguyen: mehr als 15 Jahre IT-Service-Management, Projektmanagement und Presales, dazu Informatikforschung (Fachartikel und Preprints).'
+      description: 'Berufsprofil von Michél Nguyen: mehr als 15 Jahre IT-Service-Management, Projektmanagement und Presales, dazu begutachtete Informatikforschung.'
     },
     'experience.html': {
       title: 'Werdegang — Michél Nguyen',
@@ -652,7 +654,7 @@
     },
     'index.html': {
       title: 'Michél Nguyen — IT-Service-Management und angewandte Forschung',
-      description: 'Michél Nguyen: mehr als 15 Jahre IT-Service-Management und Projektmanagement, dazu Informatikforschung (Fachartikel und Preprints) und 20 öffentliche Projekte.'
+      description: 'Michél Nguyen: mehr als 15 Jahre IT-Service-Management und Projektmanagement, dazu begutachtete Informatikforschung und 20 öffentliche Projekte.'
     }
   };
 
