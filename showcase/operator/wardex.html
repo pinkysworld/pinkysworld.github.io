@@ -143,8 +143,8 @@
     </div>
     <div class="meta-grid">
       <div class="r"><div class="k">started</div><div class="v">2025-02-10</div></div>
-      <div class="r"><div class="k">stack</div><div class="v">rust · etw · endpoint security · DP-SGD</div></div>
-      <div class="r"><div class="k">license</div><div class="v">apache-2 · open core</div></div>
+      <div class="r"><div class="k">stack</div><div class="v">rust · etw · endpoint security · federated learning</div></div>
+      <div class="r"><div class="k">license</div><div class="v">AGPL-3.0 · commercial licence available</div></div>
       <div class="r"><div class="k">status</div><div class="v"><span class="pill">release</span><span class="pill warn">active</span></div></div>
       <div class="r"><div class="k">paper</div><div class="v"><a href="https://doi.org/10.36227/techrxiv.176403418.87468767/v1" target="_blank" rel="noopener">TechRxiv 2025 ↗</a></div></div>
       <div class="r"><div class="k">site</div><div class="v"><a href="https://minh.systems/Wardex/site/" target="_blank" rel="noopener">wardex/site ↗</a></div></div>
@@ -165,9 +165,9 @@
     <div class="lbl">Abstract · 2026</div>
     <div>
       <p>Most XDR platforms started as endpoint products and bolted on network and cloud telemetry. The seams show up where it hurts most: in detection lag, in over-fitted rules, and in privacy posture. Wardex was built the other direction — a federated detection substrate first, with endpoint, network, and cloud collectors plugged into the same correlation graph.</p>
-      <p>The design goal is that <em>raw telemetry stays on the host by default</em>: models update via federated gradients with differential privacy, and anything exported is an explicit operator choice. Response orchestration uses the same execution surface as detection, so playbooks ship with provenance.</p>
+      <p>The design goal is that <em>raw telemetry stays on the host by default</em>: an optional federated mode (off by default) shares only clipped, noised model updates with differential-privacy budget accounting, and anything exported is an explicit operator choice. Response orchestration uses the same execution surface as detection, and actions pass an approval workflow with an audit ledger.</p>
       <div class="kwds">
-        <span class="kw">XDR</span><span class="kw">federated learning</span><span class="kw">DP-SGD</span><span class="kw">ETW</span><span class="kw">ONNX runtime</span><span class="kw">cross-layer correlation</span><span class="kw">response orchestration</span>
+        <span class="kw">XDR</span><span class="kw">federated learning</span><span class="kw">differential privacy</span><span class="kw">ETW</span><span class="kw">pure-Rust ML</span><span class="kw">cross-layer correlation</span><span class="kw">response orchestration</span>
       </div>
     </div>
   </div>
@@ -224,7 +224,7 @@
 
       <!-- detectors -->
       <div class="box accent" style="left:780px;top:150px;width:180px">
-        <div class="k">detector</div><div class="v">federated ML</div><div class="vsub">DP-SGD · drift-aware</div>
+        <div class="k">detector</div><div class="v">federated ML</div><div class="vsub">DP accounting · drift-aware</div>
       </div>
       <div class="box" style="left:780px;top:320px;width:180px">
         <div class="k">detector</div><div class="v">rule engine</div><div class="vsub">sigma · provenance</div>
@@ -262,20 +262,20 @@
     <article class="feat reveal">
       <span class="num">02 / 06</span><div class="glyph">⊞</div>
       <h3>federated learning, <span class="hl">on-host</span></h3>
-      <p>Detectors train locally; only gradients leave, clipped &amp; noised for ε-DP. Models improve across the fleet without telemetry pooling.</p>
-      <div class="tags">DP-SGD · gradient clipping · secure agg</div>
+      <p>Optional and off by default: enrolled agents train a small logistic-regression scorer locally and submit clipped, noised updates; the server averages them (FedAvg) and tracks each agent's privacy budget. Raw telemetry stays on the host. Secure aggregation is not implemented.</p>
+      <div class="tags">FedAvg · update clipping · ε budget</div>
     </article>
     <article class="feat reveal">
       <span class="num">03 / 06</span><div class="glyph">∂</div>
       <h3>drift-aware <span class="hl">detectors</span></h3>
-      <p>Each detector ships with a calibrated drift monitor. Quiet degradation surfaces as a separate signal before false negatives accumulate.</p>
-      <div class="tags">PSI · KS-test · calibrated</div>
+      <p>Drift detectors (EWMA-based) surface quiet degradation as a separate signal before false negatives accumulate.</p>
+      <div class="tags">EWMA · drift signals</div>
     </article>
     <article class="feat reveal">
       <span class="num">04 / 06</span><div class="glyph">⌥</div>
       <h3>response with <span class="hl">receipts</span></h3>
-      <p>The orchestrator executes playbooks behind a signed policy gate. Every action emits a tamper-evident receipt — auditors can replay, not just read.</p>
-      <div class="tags">policy gate · signed actions · audit replay</div>
+      <p>The orchestrator runs actions through an approval workflow (automatic, single or two-person approval), protects designated assets, checks blast radius and records every decision in an audit ledger.</p>
+      <div class="tags">approvals · protected assets · audit ledger</div>
     </article>
     <article class="feat reveal">
       <span class="num">05 / 06</span><div class="glyph">⚙</div>
@@ -285,9 +285,9 @@
     </article>
     <article class="feat reveal">
       <span class="num">06 / 06</span><div class="glyph">◇</div>
-      <h3>onnx runtime, <span class="hl">portable</span></h3>
-      <p>Detectors ship as ONNX. Same model runs on the edge, the analyst's laptop, and the cloud verifier. No platform-specific re-training.</p>
-      <div class="tags">ONNX · portable inference · single artifact</div>
+      <h3>pure-Rust <span class="hl">ML</span></h3>
+      <p>ML triage uses a gradient-boosted classifier and a random forest written in Rust, alongside Sigma and YARA rules. ONNX Runtime was deliberately not adopted, to keep builds free of native runtime dependencies.</p>
+      <div class="tags">gradient boosting · random forest · Sigma · YARA</div>
     </article>
   </div>
 </section>
@@ -308,53 +308,32 @@
   <div class="section-mark">
     <div class="tag">E / DETECT</div>
     <div>
-      <h2>cat detector.toml<span class="punct">/</span></h2>
-      <p class="sub">A detector is a manifest. The rest is provenance.</p>
+      <h2>cat config.toml<span class="punct">/</span></h2>
+      <p class="sub">Federation is opt-in and configured, not implied.</p>
     </div>
   </div>
   <div class="code-frame">
     <div class="code-text">
-      <h3>detectors as <span class="hl">first-class</span> artifacts</h3>
-      <p>Every detector is a versioned manifest: the model (ONNX), the feature spec, the drift monitor, and the response gate. Wardex loads the manifest and binds it to the correlation graph — no glue scripts.</p>
-      <p>The same manifest format is what gets shared in federated rounds. Hash-stable identity means the analyst, the verifier, and the auditor all reason about the same artifact.</p>
+      <h3>federation, <span class="hl">off by default</span></h3>
+      <p>Detection runs on Sigma and YARA rules plus pure-Rust ML triage. The optional federated mode trains a small logistic-regression scorer (8 parameters) on each enrolled agent and averages clipped, noised updates on the server.</p>
+      <p>What is not protected is documented in <a href="https://github.com/pinkysworld/Wardex/blob/main/docs/FEDERATED_LEARNING.md" target="_blank" rel="noopener">FEDERATED_LEARNING.md</a>; secure aggregation is out of scope.</p>
       <div class="small-spec">
-        <div class="r"><div class="k">format</div><div class="v">TOML + ONNX + sigstore</div></div>
-        <div class="r"><div class="k">feature spec</div><div class="v">protobuf schema · typed</div></div>
-        <div class="r"><div class="k">drift</div><div class="v">PSI threshold · KS fallback</div></div>
-        <div class="r"><div class="k">response</div><div class="v">policy-gated · signed</div></div>
+        <div class="r"><div class="k">rules</div><div class="v">Sigma · YARA</div></div>
+        <div class="r"><div class="k">ML</div><div class="v">gradient boosting · random forest</div></div>
+        <div class="r"><div class="k">federation</div><div class="v">FedAvg · clipping · ε budget per agent</div></div>
+        <div class="r"><div class="k">response</div><div class="v">approval workflow · audit ledger</div></div>
       </div>
     </div>
     <div class="code-block"><div class="code-head">
       <div class="code-dots"><span></span><span></span><span></span></div>
-      <div class="code-title">detectors/c2_beacon.toml</div>
-    </div><pre class="code-body"><span class="ln"> 1</span><span class="cmt"># wardex detector manifest · hash-stable</span>
-<span class="ln"> 2</span>[<span class="kw">detector</span>]
-<span class="ln"> 3</span>name    = <span class="str">"c2_beacon"</span>
-<span class="ln"> 4</span>version = <span class="str">"1.4.2"</span>
-<span class="ln"> 5</span>layer   = [<span class="str">"endpoint"</span>, <span class="str">"network"</span>]
-<span class="ln"> 6</span>
-<span class="ln"> 7</span>[<span class="kw">model</span>]
-<span class="ln"> 8</span>artifact = <span class="str">"./models/c2_beacon.onnx"</span>
-<span class="ln"> 9</span>features = <span class="str">"./schemas/c2_beacon.proto"</span>
-<span class="ln">10</span>
-<span class="ln">11</span>[<span class="kw">drift</span>]
-<span class="ln">12</span>monitor   = <span class="str">"psi"</span>
-<span class="ln">13</span>threshold = <span class="num">0.18</span>
-<span class="ln">14</span>fallback  = <span class="str">"ks-test"</span>
-<span class="ln">15</span>
-<span class="ln">16</span>[<span class="kw">federated</span>]
-<span class="ln">17</span>aggregator = <span class="str">"secagg.v2"</span>
-<span class="ln">18</span>dp = { epsilon = <span class="num">2.0</span>, delta = <span class="num">1e-5</span> }
-<span class="ln">19</span>
-<span class="ln">20</span>[<span class="kw">response</span>]
-<span class="ln">21</span>policy    = <span class="str">"isolate_host_24h"</span>
-<span class="ln">22</span>gate      = <span class="str">"sec_oncall.signed"</span>
-<span class="ln">23</span>receipt   = <span class="kw">true</span>
-<span class="ln">24</span>
-<span class="ln">25</span><span class="cmt"># $ wardex apply detectors/c2_beacon.toml</span>
-<span class="ln">26</span><span class="cmt"># ◆ loaded · hash 7f3a..b201</span>
-<span class="ln">27</span><span class="cmt"># ◆ bound · 2 collectors</span>
-<span class="ln">28</span><span class="cmt"># ◆ drift monitor active</span>
+      <div class="code-title">federation keys (see FederationConfig for defaults)</div>
+    </div><pre class="code-body"><span class="ln"> 1</span>[<span class="kw">federation</span>]
+<span class="ln"> 2</span>enabled                        = <span class="kw">false</span>   <span class="cmt"># default</span>
+<span class="ln"> 3</span>epsilon_per_round              = <span class="cmt"># …</span>
+<span class="ln"> 4</span>delta                          = <span class="cmt"># …</span>
+<span class="ln"> 5</span>clip_norm                      = <span class="cmt"># …</span>
+<span class="ln"> 6</span>min_participants               = <span class="cmt"># …</span>
+<span class="ln"> 7</span>total_epsilon_budget_per_agent = <span class="cmt"># …</span>
 </pre></div>
   </div>
 </section>
@@ -391,11 +370,11 @@
   </div>
   <div class="road">
     <div class="road-col"><div class="q">Q1 · 2025</div><div class="item done">collector prototype</div><div class="item done">correlation graph v0</div><div class="item done">first rule detectors</div></div>
-    <div class="road-col"><div class="q">Q2 · 2025</div><div class="item done">cloud + network collectors</div><div class="item done">onnx detector runtime</div><div class="item done">TechRxiv submission</div></div>
-    <div class="road-col"><div class="q">Q3 · 2025</div><div class="item done">federated rounds v1</div><div class="item done">DP-SGD accounting</div><div class="item done">drift monitors</div></div>
-    <div class="road-col"><div class="q">Q4 · 2025</div><div class="item done">orchestrator + policy gate</div><div class="item done">signed action receipts</div><div class="item done">first external pilot</div></div>
+    <div class="road-col"><div class="q">Q2 · 2025</div><div class="item done">cloud + network collectors</div><div class="item done">ML triage (pure Rust)</div><div class="item done">TechRxiv submission</div></div>
+    <div class="road-col"><div class="q">Q3 · 2025</div><div class="item done">federated rounds v1</div><div class="item done">DP budget accounting</div><div class="item done">drift monitors</div></div>
+    <div class="road-col"><div class="q">Q4 · 2025</div><div class="item done">orchestrator + approval workflow</div><div class="item done">response audit ledger</div></div>
     <div class="road-col current"><div class="q">Q2 · 2026 — now</div><div class="item">malware.static module</div><div class="item">cloud.iam_drift v2</div><div class="item">analyst workbench beta</div></div>
-    <div class="road-col"><div class="q">Q4 · 2026</div><div class="item">multi-tenant fed cohorts</div><div class="item">1.0 cut · open-core release</div><div class="item">audit replay tooling</div></div>
+    <div class="road-col"><div class="q">Q4 · 2026</div><div class="item">multi-tenant fed cohorts</div><div class="item">audit tooling</div><div class="item">audit replay tooling</div></div>
   </div>
 </section>
 
@@ -441,9 +420,9 @@
   </div>
   <div class="faq">
     <div class="faq-row"><div class="q">q · 01</div><div><h3>how is this different from a SIEM?</h3><p>A SIEM ingests; Wardex correlates. The detection unit is an entity (process, user, asset) bound across layers — not a stream. SIEMs hand correlation off to humans; Wardex puts it in the graph and ships drift monitors with every detector.</p></div></div>
-    <div class="faq-row"><div class="q">q · 02</div><div><h3>does federated learning actually help here?</h3><p>For rare attack families, yes — sharing gradients across hosts improves recall without pooling sensitive telemetry. For common patterns, signature rules are still better. The paper has the numbers; the module manifest lets you turn either off.</p></div></div>
-    <div class="faq-row"><div class="q">q · 03</div><div><h3>can i trust automated response?</h3><p>Only when the policy gate signs the action. Every response is policy-gated and emits a receipt; nothing destructive runs without a configured signer. Run in advisory mode first — the system is honest about confidence.</p></div></div>
-    <div class="faq-row"><div class="q">q · 04</div><div><h3>relationship to skeindb / nexusfs?</h3><p>Shared philosophy: build systems whose behavior you can reason about. <a href="skeindb.html">SkeinDB</a> answers that for data; Wardex answers it for threats; <a href="nexusfs.html">NexusFS</a> for storage. Several detectors emit signed receipts that NexusFS can store as evidence.</p></div></div>
+    <div class="faq-row"><div class="q">q · 02</div><div><h3>does federated learning actually help here?</h3><p>It is an option, not a proven gain: no benchmark is published yet. Federation is off by default and shares only clipped, noised updates of a small model; for common patterns, signature rules remain the main detection path.</p></div></div>
+    <div class="faq-row"><div class="q">q · 03</div><div><h3>can i trust automated response?</h3><p>Only within the approval workflow: high-impact actions need one or two analyst approvals, protected assets need elevated approval, and every decision is recorded in the audit ledger. Run in advisory mode first — the system is honest about confidence.</p></div></div>
+    <div class="faq-row"><div class="q">q · 04</div><div><h3>relationship to skeindb / nexusfs?</h3><p>Shared philosophy: build systems whose behavior you can reason about. <a href="skeindb.html">SkeinDB</a> answers that for data; Wardex answers it for threats; <a href="nexusfs.html">NexusFS</a> for storage. Storing Wardex audit records in NexusFS is an idea, not an implemented integration.</p></div></div>
   </div>
 </section>
 

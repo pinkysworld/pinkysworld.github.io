@@ -111,7 +111,7 @@
     <div class="hero-eyebrow">
       <span class="pill">research</span>
       <span class="pill ver">v0.1.0</span>
-      <span><span class="live">●</span> prototype · verifier CLI in flight</span>
+      <span><span class="live">●</span> prototype · verify command implemented</span>
     </div>
     <h1 class="hero-title">nexus<span class="c1">fs</span><span class="punct">.</span></h1>
     <p class="hero-subtitle">a verifiable, offline-first filesystem. signed ops. deterministic replication. proof-ready.</p>
@@ -126,11 +126,11 @@
   <aside class="hero-side">
     <div class="stat-row">
       <div class="n">0.1<span class="small">.0</span></div>
-      <div class="l">current version<br><span class="em">prototype</span> · verifier CLI WIP</div>
+      <div class="l">current version<br><span class="em">prototype</span> · verify command</div>
     </div>
     <div class="stat-row">
-      <div class="n">3</div>
-      <div class="l">CRDT op types<br><span class="em">put</span> · <span class="em">link</span> · <span class="em">tombstone</span></div>
+      <div class="n">6</div>
+      <div class="l">filesystem op types<br><span class="em">mkdir</span> · <span class="em">create</span> · <span class="em">write</span> · <span class="em">rename</span> · <span class="em">unlink</span> · <span class="em">setattr</span></div>
     </div>
     <div class="stat-row">
       <div class="n">8/8</div>
@@ -143,7 +143,7 @@
     <div class="meta-grid">
       <div class="r"><div class="k">started</div><div class="v">2025-05-12</div></div>
       <div class="r"><div class="k">stack</div><div class="v">rust · QUIC · CRDT · ed25519</div></div>
-      <div class="r"><div class="k">license</div><div class="v">apache-2</div></div>
+      <div class="r"><div class="k">license</div><div class="v">MIT / Apache-2.0 (dual)</div></div>
       <div class="r"><div class="k">status</div><div class="v"><span class="pill beta">prototype</span></div></div>
       <div class="r"><div class="k">site</div><div class="v"><a href="https://minh.systems/NexusFS/" target="_blank" rel="noopener">nexusfs/site ↗</a></div></div>
       <div class="r"><div class="k">repo</div><div class="v"><a href="https://github.com/pinkysworld/NexusFS" target="_blank" rel="noopener">pinkysworld ↗</a></div></div>
@@ -163,8 +163,8 @@
   <div class="abs">
     <div class="lbl">Abstract · 2026</div>
     <div>
-      <p>Most distributed filesystems give you eventual consistency and ask you to trust the disk. NexusFS gives you a deterministic, append-only op log — every write is a signed CRDT operation; every replica converges to the same state; every byte can be challenged with a proof of inclusion.</p>
-      <p>The design lives at the intersection of three lines of work: CRDTs for conflict-free merge, Merkle accumulators for proof generation, and QUIC for offline-first transport that resumes cleanly across NAT. It's the storage substrate I want under Wardex receipts and SafeDrop deliveries.</p>
+      <p>Most distributed filesystems give you eventual consistency and ask you to trust the disk. NexusFS gives you a deterministic, append-only op log — every write is a signed CRDT operation; every replica converges to the same state; any single entry can be proved — present or absent — against the Merkle commitment of the state.</p>
+      <p>The design lives at the intersection of three lines of work: CRDTs for conflict-free merge, Merkle accumulators for proof generation, and QUIC as the transport between peers. It's the storage substrate I want under Wardex receipts and SafeDrop deliveries.</p>
       <div class="kwds">
         <span class="kw">filesystem</span><span class="kw">CRDT</span><span class="kw">merkle</span><span class="kw">QUIC</span><span class="kw">signed ops</span><span class="kw">offline-first</span><span class="kw">deterministic replication</span>
       </div>
@@ -250,7 +250,7 @@
       <span class="num">02 / 06</span><div class="glyph">⌬</div>
       <h3>deterministic <span class="hl">merge</span></h3>
       <p>Two forks of the same log converge to the same view, byte-for-byte, regardless of which order operations arrived. CRDT properties are tested, not asserted.</p>
-      <div class="tags">CRDT · convergence-tested · property-based</div>
+      <div class="tags">CRDT · convergence-tested</div>
     </article>
     <article class="feat reveal">
       <span class="num">03 / 06</span><div class="glyph">✦</div>
@@ -267,8 +267,8 @@
     <article class="feat reveal">
       <span class="num">05 / 06</span><div class="glyph">⇌</div>
       <h3>QUIC <span class="hl">transport</span></h3>
-      <p>Sync rides on QUIC for NAT traversal, connection migration, and clean resume. The transport is replaceable — the proof layer doesn't care.</p>
-      <div class="tags">QUIC · resume · transport-agnostic proof</div>
+      <p>Sync between enrolled peers runs over QUIC (quinn, TLS). NAT traversal is not implemented. The proof layer does not depend on the transport.</p>
+      <div class="tags">QUIC · TLS · transport-agnostic proof</div>
     </article>
     <article class="feat reveal">
       <span class="num">06 / 06</span><div class="glyph">◇</div>
@@ -302,44 +302,21 @@
   <div class="code-frame">
     <div class="code-text">
       <h3>proofs as <span class="hl">first-class</span> values</h3>
-      <p>Every read returns the data <em>and</em> a proof that the store committed to it. Proofs are bytes you can email, store, or post on a noticeboard — anyone with the writer's public key can replay and verify offline.</p>
+      <p>The state root is a Merkle commitment, so a single entry can be proved — present or absent — to a party that holds no filesystem.</p>
       <p>This is the same surface that makes NexusFS useful as evidence storage for <code>wardex</code> receipts and <code>safedrop</code> deliveries: the producer signs, the store proves, the auditor replays.</p>
       <div class="small-spec">
         <div class="r"><div class="k">signature</div><div class="v">ed25519 · 64 B</div></div>
         <div class="r"><div class="k">hash</div><div class="v">BLAKE3 · 32 B</div></div>
         <div class="r"><div class="k">proof size</div><div class="v">O(log₂ N) sibling hashes · 32 B each</div></div>
-        <div class="r"><div class="k">verifier</div><div class="v">no-std · embeddable</div></div>
+        <div class="r"><div class="k">verifier</div><div class="v"><code>nexusfs verify</code> command</div></div>
       </div>
     </div>
     <div class="code-block"><div class="code-head">
       <div class="code-dots"><span></span><span></span><span></span></div>
-      <div class="code-title">illustrative API sketch · not the exact crate surface</div>
-    </div><pre class="code-body"><span class="ln"> 1</span><span class="kw">use</span> nexusfs::{Store, ProofInclusion, OpId};
-<span class="ln"> 2</span>
-<span class="ln"> 3</span><span class="cmt">// 1. write — returns a proof of inclusion.</span>
-<span class="ln"> 4</span><span class="kw">let</span> store = Store::<span class="fn">open</span>(<span class="str">"./nexus.dat"</span>)?;
-<span class="ln"> 5</span><span class="kw">let</span> id: OpId = store.<span class="fn">put</span>(<span class="str">"docs/handbook.md"</span>, payload)?;
-<span class="ln"> 6</span><span class="kw">let</span> proof: ProofInclusion = store.<span class="fn">prove</span>(id)?;
-<span class="ln"> 7</span>
-<span class="ln"> 8</span><span class="cmt">// 2. proof is bytes — pass it around like any other.</span>
-<span class="ln"> 9</span><span class="kw">let</span> bytes = proof.<span class="fn">to_bytes</span>();   <span class="cmt">// grows with log₂ N</span>
-<span class="ln">10</span><span class="fn">post_to_auditor</span>(bytes).<span class="kw">await</span>?;
-<span class="ln">11</span>
-<span class="ln">12</span><span class="cmt">// 3. anyone can verify offline.</span>
-<span class="ln">13</span><span class="kw">use</span> nexusfs_verify::{Verifier, Root};
-<span class="ln">14</span>
-<span class="ln">15</span><span class="kw">let</span> root: Root = <span class="fn">latest_signed_root</span>(&writer_pk)?;
-<span class="ln">16</span><span class="kw">let</span> v = Verifier::<span class="fn">new</span>(&writer_pk, root);
-<span class="ln">17</span>
-<span class="ln">18</span><span class="kw">match</span> v.<span class="fn">check</span>(&proof, &payload_hash) {
-<span class="ln">19</span>    Ok(()) =&gt; <span class="fn">println!</span>(<span class="str">"✓ included at {}"</span>, proof.idx),
-<span class="ln">20</span>    Err(e) =&gt; <span class="fn">println!</span>(<span class="str">"✗ tamper: {e}"</span>),
-<span class="ln">21</span>}
-<span class="ln">22</span>
-<span class="ln">23</span><span class="cmt">// $ nexusfs verify ./bundle.nfs</span>
-<span class="ln">24</span><span class="cmt">// ◆ 1.2M ops · 0 forks · 0 unsigned</span>
-<span class="ln">25</span><span class="cmt">// ◆ root: 9f1a..c204 (signed: pinkysworld)</span>
-<span class="ln">26</span><span class="cmt">// ◆ verified · 82k ops/s · 14.6s total</span>
+      <div class="code-title">command line</div>
+    </div><pre class="code-body"><span class="ln"> 1</span><span class="cmt"># audit a repository: every signature, every proof's structure, a read of every file</span>
+<span class="ln"> 2</span>$ nexusfs verify --config node.toml
+<span class="ln"> 3</span><span class="cmt"># no benchmark figures are published for this command yet</span>
 </pre></div>
   </div>
 </section>
@@ -355,13 +332,13 @@
   </div>
   <div class="tracks-head"><span>#</span><span>name</span><span class="col-desc">summary</span><span>status</span><span></span></div>
   <div class="track"><span class="n">01</span><div class="name"><strong>core.oplog</strong><span>append-only</span></div><div class="desc">Signed, ordered, durable op log. Foundation of everything else.</div><span class="st">stable</span><span class="arr">→</span></div>
-  <div class="track"><span class="n">02</span><div class="name"><strong>crdt.view</strong><span>projection</span></div><div class="desc">Deterministic CRDT projection over the op log. Tested with property checks.</div><span class="st">stable</span><span class="arr">→</span></div>
-  <div class="track"><span class="n">03</span><div class="name"><strong>merkle.acc</strong><span>accumulator</span></div><div class="desc">Logarithmic inclusion proofs. Exclusion proofs are the in-flight work item.</div><span class="st beta">beta</span><span class="arr">→</span></div>
+  <div class="track"><span class="n">02</span><div class="name"><strong>crdt.view</strong><span>projection</span></div><div class="desc">Deterministic CRDT projection over the op log. Covered by convergence tests.</div><span class="st">stable</span><span class="arr">→</span></div>
+  <div class="track"><span class="n">03</span><div class="name"><strong>merkle.acc</strong><span>accumulator</span></div><div class="desc">Inclusion and absence proofs against the state commitment.</div><span class="st beta">beta</span><span class="arr">→</span></div>
   <div class="track"><span class="n">04</span><div class="name"><strong>cas.blob</strong><span>BLAKE3</span></div><div class="desc">Content-addressed blob store. Auto-dedup, lazy GC, constant-time verify.</div><span class="st">stable</span><span class="arr">→</span></div>
-  <div class="track"><span class="n">05</span><div class="name"><strong>net.quic</strong><span>transport</span></div><div class="desc">QUIC transport with NAT traversal and connection migration.</div><span class="st">stable</span><span class="arr">→</span></div>
-  <div class="track"><span class="n">06</span><div class="name"><strong>sync.delta</strong><span>resumable</span></div><div class="desc">Delta sync with bloom-style negotiation; resumes cleanly from any cut.</div><span class="st beta">beta</span><span class="arr">→</span></div>
-  <div class="track"><span class="n">07</span><div class="name"><strong>verify.cli</strong><span>no-std</span></div><div class="desc">Third-party verifier CLI; embeddable as a library (no_std friendly).</div><span class="st beta">beta</span><span class="arr">→</span></div>
-  <div class="track"><span class="n">08</span><div class="name"><strong>mount.fuse</strong><span>posix view</span></div><div class="desc">FUSE adapter so the CRDT view appears as a normal directory tree.</div><span class="st draft">draft</span><span class="arr">→</span></div>
+  <div class="track"><span class="n">05</span><div class="name"><strong>net.quic</strong><span>transport</span></div><div class="desc">QUIC transport between enrolled peers. No NAT traversal yet.</div><span class="st">stable</span><span class="arr">→</span></div>
+  <div class="track"><span class="n">06</span><div class="name"><strong>sync.adaptive</strong><span>power-aware</span></div><div class="desc">Replication adapts what it transfers to power, thermal and link state; deferred content is fetched on read. Delta-encoded op ranges are planned, not implemented.</div><span class="st beta">beta</span><span class="arr">→</span></div>
+  <div class="track"><span class="n">07</span><div class="name"><strong>verify.cli</strong><span>audit</span></div><div class="desc"><code>nexusfs verify</code> audits a repository: signatures, proof structure and a read of every file.</div><span class="st beta">beta</span><span class="arr">→</span></div>
+  <div class="track"><span class="n">08</span><div class="name"><strong>mount.fuse</strong><span>posix view</span></div><div class="desc">Planned: FUSE adapter so the CRDT view appears as a normal directory tree. Not implemented.</div><span class="st draft">planned</span><span class="arr">→</span></div>
 </section>
 
 <!-- ROADMAP -->
@@ -375,9 +352,9 @@
   </div>
   <div class="road">
     <div class="road-col"><div class="q">Q2 · 2025</div><div class="item done">op log sketch + ed25519</div><div class="item done">first CRDT projection</div><div class="item done">naive sync</div></div>
-    <div class="road-col"><div class="q">Q3 · 2025</div><div class="item done">BLAKE3 CAS blobstore</div><div class="item done">merkle accumulator v0</div><div class="item done">property-test harness</div></div>
-    <div class="road-col"><div class="q">Q4 · 2025</div><div class="item done">QUIC transport</div><div class="item done">delta sync</div><div class="item done">WAN bench rig</div></div>
-    <div class="road-col"><div class="q">Q1 · 2026</div><div class="item done">verifier CLI alpha</div><div class="item done">exclusion proof draft</div><div class="item done">no-std verifier crate</div></div>
+    <div class="road-col"><div class="q">Q3 · 2025</div><div class="item done">BLAKE3 CAS blobstore</div><div class="item done">merkle accumulator v0</div></div>
+    <div class="road-col"><div class="q">Q4 · 2025</div><div class="item done">QUIC transport</div><div class="item done">power-aware sync</div></div>
+    <div class="road-col"><div class="q">Q1 · 2026</div><div class="item done">verify command</div><div class="item done">absence proofs</div></div>
     <div class="road-col current"><div class="q">Q2 · 2026 — now</div><div class="item">verifier CLI 1.0</div><div class="item">FUSE mount adapter</div><div class="item">wardex receipt sink</div></div>
     <div class="road-col"><div class="q">Q4 · 2026</div><div class="item">exclusion proofs stable</div><div class="item">multi-writer fork policy</div><div class="item">0.5 cut · pilot use</div></div>
   </div>
@@ -394,7 +371,7 @@
   </div>
   <div class="faq">
     <div class="faq-row"><div class="q">q · 01</div><div><h3>is this a blockchain?</h3><p>No. There's no consensus algorithm, no token, no global linearization. NexusFS is local-first per-writer; the Merkle accumulator gives you third-party verifiability without coordinating who writes when.</p></div></div>
-    <div class="faq-row"><div class="q">q · 02</div><div><h3>what does "verifiable" actually buy me?</h3><p>An auditor or counterparty can prove that a specific file was stored at a specific point in your log — without trusting the server. That matters for evidence (Wardex receipts), regulated workflows, and any system where the carrier is untrusted.</p></div></div>
+    <div class="faq-row"><div class="q">q · 02</div><div><h3>what does "verifiable" actually buy me?</h3><p>An auditor or counterparty can prove that a specific file was stored at a specific point in your log — without trusting the server. That matters for audit trails and any system where the carrier is untrusted.</p></div></div>
     <div class="faq-row"><div class="q">q · 03</div><div><h3>can two writers fork the same path?</h3><p>Yes, by design. The CRDT view resolves the merge deterministically; nothing is silently overwritten. Multi-writer policy (whose write wins) is the active design surface.</p></div></div>
     <div class="faq-row"><div class="q">q · 04</div><div><h3>relationship to wardex / skeindb?</h3><p>NexusFS is the storage substrate. <a href="wardex.html">Wardex</a> emits signed response receipts that need a verifiable home; <a href="skeindb.html">SkeinDB</a>'s deterministic replication track will read this CRDT projection. The verifier CLI is shared.</p></div></div>
   </div>
