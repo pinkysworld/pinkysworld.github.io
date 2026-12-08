@@ -15,6 +15,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(join(dirname(fileURLToPath(import.meta.url)), '..'));
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'output', '.claude']);
 const EXTERNAL = /^(https?:|mailto:|tel:|data:|javascript:|#|\/\/)/i;
+// Paths served on minh.systems by other GitHub Pages repos of the same account
+// (pinkysworld/<name>), so they never exist in this checkout.
+const SIBLING_REPOS = new Set(['lancetlinengame', 'Kontor']);
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -39,6 +42,7 @@ for (const file of walk(ROOT)) {
     if (url.includes('${')) continue;                 // JS template literal, not a link
     const path = url.split(/[?#]/)[0];
     if (!path) continue;
+    if (path.startsWith('/') && SIBLING_REPOS.has(path.split('/')[1])) continue;
     checked++;
 
     let target = path.startsWith('/')
