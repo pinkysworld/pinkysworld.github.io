@@ -12,7 +12,6 @@ or a document before it is changed. Nothing here was altered on a guess.
 | U03 | +€600K monthly billing, £3M monthly account base | profile | Cumulative or per month; period |
 | U04 | 16 specialists led, DE/AT/CH | home, profile | Headcount and period |
 | U05 | B.A. Business Administration, First Class, University of Hertfordshire | academic | Year; exact degree title on the certificate |
-| U06 | MPhil "research preparation" linked to General Sir John Kotelawala Defence University | home, experience, academic | Formal relationship: enrolment, application, or independent preparation with a topical link. Until confirmed the copy says "independent research preparation". |
 | U07 | Peer reviewer, 6th Student Symposium, KDU Faculty of Computing (2025) | academic, experience | Invitation or certificate |
 | U08 | President's List dates (seven, last in August 2026) | academic | Matches the official record |
 | U09 | Google IT Support Professional counted as a certification | academic | It is a Coursera professional certificate; keep or move to "course completions" |
@@ -42,3 +41,7 @@ or a document before it is changed. Nothing here was altered on a guess.
 The only PDF is the German consulting one-pager. English pages now label the link
 "One-pager (PDF, German)". An English recruiting one-pager with the facts in
 `CONTENT_FACTS.md` is still to be made.
+
+## Closed
+
+- U06 (MPhil research preparation linked to KDU): removed from the site on 2026-12-08 at Michél's request; replaced by the M.Ed. admission.

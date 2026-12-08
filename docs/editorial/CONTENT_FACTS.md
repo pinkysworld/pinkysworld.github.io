@@ -16,7 +16,8 @@ Status: **verified** = checked against a primary source on the date given ·
 | President's List | 7× — Nov 2024, Jan 2025, Sep 2025, Nov 2025, Jan 2026, Mar 2026, Aug 2026 | Michél, 2026-10-16 | owner |
 | A.S. Computer Science | High Honors, University of the People | earlier site copy | owner |
 | B.A. Business Administration | First Class, University of Hertfordshire | earlier site copy | open (year) |
-| MPhil | research preparation, not enrolled | site copy | open (KDU relationship) |
+| M.Ed. Master of Education | admitted, starts January 2027, University of the People; specialisations Elementary Education and Advanced Teaching | Michél, 2026-12-08 | owner |
+| Cybersecurity research | independent, not part of a degree programme (MPhil track dropped 2026-12-08) | Michél, 2026-12-08 | owner |
 | Certifications | 13 certifications + 1 course completion (Edureka AWS course) | list on `executive/academic.html` | owner |
 
 ## Portfolio

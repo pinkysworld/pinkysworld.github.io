@@ -26,12 +26,11 @@
     'Peer review and research': 'Gutachtertätigkeit und Forschung',
     'How I use this training in projects.': 'So setze ich diese Kenntnisse in Projekten ein.',
     'Thirteen certifications in service management, project and agile methods, and security, plus one cloud course completion.': 'Dreizehn Zertifizierungen in Service-Management, Projekt- und agilen Methoden sowie IT-Sicherheit, dazu ein Kursabschluss im Cloud-Bereich.',
-    'I completed a B.Sc. in Computer Science at the University of the People summa cum laude, with a GPA of 3.91 and seven President’s List awards. Before that I earned a First Class B.A. in Business Administration. I hold 13 professional certifications and am preparing a cybersecurity research proposal for an MPhil.': 'Meinen B.Sc. in Informatik an der University of the People habe ich summa cum laude abgeschlossen, mit einem GPA von 3,91 und sieben Einträgen auf der President’s List. Davor habe ich einen B.A. in Betriebswirtschaft mit First Class erworben. Ich habe 13 berufliche Zertifizierungen und bereite ein MPhil-Forschungsvorhaben in Cybersicherheit vor.',
+    'I completed a B.Sc. in Computer Science at the University of the People summa cum laude, with a GPA of 3.91 and seven President’s List awards. Before that I earned a First Class B.A. in Business Administration. I hold 13 professional certifications and do independent research in cybersecurity. In January 2027 I start a Master of Education at the University of the People.': 'Meinen B.Sc. in Informatik an der University of the People habe ich summa cum laude abgeschlossen, mit einem GPA von 3,91 und sieben Einträgen auf der President’s List. Davor habe ich einen B.A. in Betriebswirtschaft mit First Class erworben. Ich habe 13 berufliche Zertifizierungen und forsche eigenständig zu Cybersicherheit. Im Januar 2027 beginne ich einen Master of Education an der University of the People.',
     'Education, certifications and research.': 'Ausbildung, Weiterbildung und wissenschaftliche Arbeit.',
     'Architecture and implementation notes': 'Architektur und Implementierung',
     'For technical readers': 'Für technisch Interessierte',
     '20 public projects, plus two games in development.': '20 öffentliche Projekte, dazu zwei Spiele in Entwicklung.',
-    'Independent research preparation — MPhil in cybersecurity': 'Unabhängige Forschungsvorbereitung — MPhil in Cybersicherheit',
     'Third-line application support, troubleshooting, release coordination and work with the development team.': '3rd-Level-Anwendungssupport, Fehleranalyse, Release-Koordination und Zusammenarbeit mit der Entwicklung.',
     'I work in healthcare software operations and continue my research alongside the job.': 'Ich arbeite im Betrieb und Support von Gesundheitssoftware. Meine Forschung führe ich daneben weiter.',
     'Service delivery and account management, presales solution design, team leadership across Germany, Austria and Switzerland, project management and hands-on third-line infrastructure work. My work has covered banking, telecommunications, manufacturing, insurance and healthcare software.': 'Service Delivery und Account Management, Lösungsdesign im Presales, Teamführung in Deutschland, Österreich und der Schweiz, Projektmanagement und praktische Infrastrukturarbeit im 3rd-Level-Support. Meine Kunden kamen unter anderem aus dem Banken- und Versicherungswesen, der Telekommunikation, der Industrie und der Gesundheits-IT.',
@@ -55,7 +54,7 @@
     '13 certifications · 1 course completion': '13 Zertifizierungen · 1 Kursabschluss',
     'Portfolio profitability': 'Profitabilität im Portfolio',
     'Contract value won': 'Gewonnenes Auftragsvolumen',
-    'Preparing a cybersecurity research proposal for an MPhil, after the completed B.Sc.': 'Vorbereitung eines MPhil-Forschungsvorhabens in Cybersicherheit, nach dem abgeschlossenen B.Sc.',
+    'Master of Education from January 2027, specialising in Elementary Education and Advanced Teaching': 'Master of Education ab Januar 2027, mit den Spezialisierungen Elementary Education und Advanced Teaching',
     'Third-line application support and release coordination at nursIT Institute': '3rd-Level-Anwendungssupport und Release-Koordination bei der nursIT Institute GmbH',
     'At work: application support, troubleshooting and releases. On my own: databases and security tools.': 'Im Beruf: Anwendungssupport, Fehleranalyse und Releases. Daneben: eigene Datenbank- und Sicherheitssoftware.',
     'Open to roles in service delivery, technical project management and systems or security engineering': 'Interessiert an Aufgaben im IT-Service-Management, im technischen Projektmanagement und im Systems- oder Security-Engineering',
@@ -287,12 +286,12 @@
       'FHIR R4, SQL und REST-Integrationslogik sowie Test-, Release- und Kundenkoordination.',
     'healthcare interop': 'Healthcare-Interoperabilität',
     'application support': 'Application Support',
-    'not enrolled': 'keine Einschreibung',
+    'self-directed': 'selbstständig',
     'Independent': 'Eigenständig',
     'Focused academic phase Apr 2025 – Jan 2026; continued alongside employment since.':
       'Akademische Schwerpunktphase Apr 2025 – Jan 2026; seitdem berufsbegleitend fortgeführt.',
-    'MPhil preparation in cybersecurity and malware classification, alongside the B.Sc. Computer Science (completed August 2026, GPA 3.91, summa cum laude).':
-      'MPhil-Vorbereitung in Cybersecurity und Malware-Klassifikation, neben dem B.Sc. Informatik (abgeschlossen im August 2026, GPA 3,91, summa cum laude).',
+    'Research on cybersecurity and malware classification, alongside the B.Sc. Computer Science (completed August 2026, GPA 3.91, summa cum laude).':
+      'Forschung zu Cybersecurity und Malware-Klassifikation, neben dem B.Sc. Informatik (abgeschlossen im August 2026, GPA 3,91, summa cum laude).',
     'Two peer-reviewed IJRC articles, further preprints, and peer-review service for the Faculty of Computing.':
       'Zwei peer-reviewte IJRC-Artikel, weitere Preprints und Peer-Review-Tätigkeit für die Faculty of Computing.',
     'public records': 'öffentliche Nachweise',
@@ -406,17 +405,20 @@
     'Standing': 'Leistungsstand',
     'GPA 3.91 / 4.0': 'GPA 3,91 / 4,0',
     'Summa cum laude · GPA 3.91 / 4.0': 'Summa cum laude · GPA 3,91 / 4,0',
-    'Research track': 'Forschungsschwerpunkt',
-    'Cybersecurity, MPhil prep': 'Cybersecurity, MPhil-Vorbereitung',
+    'Next degree': 'Nächster Abschluss',
+    'M.Ed. · from Jan 2027': 'M.Ed. · ab Jan. 2027',
+    'M.Ed. Master of Education': 'M.Ed. Master of Education',
+    'University of the People, Pasadena, California · admitted, starts January 2027.':
+      'University of the People, Pasadena, Kalifornien · zugelassen, Beginn Januar 2027.',
     '13 + 1 course': '13 + 1 Kurs',
-    'Degrees and research preparation': 'Abschlüsse und Forschungsvorbereitung',
+    'Degrees and research': 'Abschlüsse und Forschung',
     'Current and completed academic work, most recent first.': 'Laufende und abgeschlossene akademische Arbeit, neueste zuerst.',
     'University of the People, Pasadena, California · completed.':
       'University of the People, Pasadena, Kalifornien · abgeschlossen.',
     'Independent research — cybersecurity':
       'Unabhängige Forschung — Cybersecurity',
-    'Not enrolled in a degree programme. Research synopsis and topic development on malware classification with machine learning: literature review, static and dynamic feature engineering, model training, and evaluation for robustness and concept drift.':
-      'Keine Einschreibung in einen Studiengang. Forschungssynopse und Themenentwicklung zur Malware-Klassifikation mit maschinellem Lernen: Literaturarbeit, statische und dynamische Feature-Entwicklung, Modelltraining sowie Evaluation auf Robustheit und Concept Drift.',
+    'Not part of a degree programme. Research synopsis and topic development on malware classification with machine learning: literature review, static and dynamic feature engineering, model training, and evaluation for robustness and concept drift.':
+      'Nicht Teil eines Studiengangs. Forschungssynopse und Themenentwicklung zur Malware-Klassifikation mit maschinellem Lernen: Literaturarbeit, statische und dynamische Feature-Entwicklung, Modelltraining sowie Evaluation auf Robustheit und Concept Drift.',
     'A.S. Computer Science': 'A.S. Informatik',
     'High Honors': 'High Honors',
     'B.A. Business Administration': 'B.A. Betriebswirtschaft',
