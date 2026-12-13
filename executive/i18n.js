@@ -553,6 +553,7 @@
     'A provenance-first pharmacology workbench on the Drosophila MaleCNS connectome that tests whether each prediction actually depends on the wiring.':
       'Eine provenienzorientierte Pharmakologie-Workbench auf dem MaleCNS-Konnektom von Drosophila, die prüft, ob eine Vorhersage tatsächlich von der Verschaltung abhängt.',
     'Coming soon': 'Demnächst',
+    'Tower-defense roguelite in development for Windows PC: brass passages and a switch you throw mid-wave.': 'Tower-Defense-Roguelite in Entwicklung für Windows-PC: Messinggänge und eine Weiche, die du mitten in der Welle umlegst.',
     'Game · Steam': 'Spiel · Steam',
     'In development': 'In Entwicklung',
     'A hospital management sim set in Hamburg, 1875–1892. Build wards, hire staff and push germ theory past a profession that still believes in miasma, up to the cholera of 1892.':
