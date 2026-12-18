@@ -25,7 +25,7 @@ Status: **verified** = checked against a primary source on the date given ·
 | Fact | Value | Source | Status |
 |---|---|---|---|
 | Projects | 22 total = 20 public + 2 in development (Germ Theory, Kontor) | project tables on `index.html` / `executive/projects.html` | verified 2026-10-17 |
-| Games | 6 (4 released or announced, 2 in development) | same | verified 2026-10-17 |
+| Games | 7 (filter count in the project list, incl. TileBastion) | same | verified 2026-12-18 |
 | Publications | 12 = 4 journal articles + 8 preprints | `papers/`, ORCID | verified via `data-paper-total` |
 
 ## Research systems

@@ -48,7 +48,7 @@ const pinned = [
   [/'All · (2\d)': 'Alle · (\d+)'/g, '22'],
   [/Games · (\d+)|Spiele · (\d+)/g, '6'],
   [/data-pfilter="all">all<span class="ct">(\d+)/g, '22'],
-  [/data-pfilter="game">games<span class="ct">(\d+)/g, '6'],
+  [/data-pfilter="game">games<span class="ct">(\d+)/g, '7'],
 ];
 
 const problems = [];
