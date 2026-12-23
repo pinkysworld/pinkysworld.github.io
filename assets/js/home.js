@@ -219,18 +219,6 @@
       href: 'https://minh.systems/FlyLab/',
       cta: 'open FlyLab bench'
     },
-    'ringjahr-rings': {
-      meta: 'note · 2026-09-20 · 4 min',
-      title: 'The same card never makes the same ring',
-      paragraphs: [
-        'Ringjahr started from a simple observation: a tree ring is a record of a year, but not an isolated one. Rings narrow as a tree ages, a drought leaves a kind of stress memory, a clearing tilts growth for several seasons, and a fire scar only closes over years. If the puzzle ignored that, it would collapse into a lookup table where each climate card maps to a fixed width.',
-        'So the core rule is that the same card never produces the same ring twice. A second drought right after the first comes out noticeably narrower, and each of the six wood types has its own ring behaviour. Players read a sequence rather than matching symbols, which is what makes a 30-to-90-second round feel like reasoning instead of guessing.',
-        'The other half of the design is honesty in feedback. Below the target cross-section every ring appears as a bar: the target width is an outline, your width sits inside it, and the bar turns green when they line up. No pixel-counting, no time pressure, and the daily puzzle ties each level to a real documented climate year.'
-      ],
-      tags: ['game-design','ios','puzzles'],
-      href: 'https://minh.systems/Ringjahr/en/',
-      cta: 'open Ringjahr site'
-    },
     'skeindb-binary': {
       meta: 'note · 2026-05-08 · 6 min',
       title: 'Why SkeinDB ships a single binary',
@@ -283,7 +271,6 @@
     {label:'open: Wardex deep dive', hint:'xdr / siem', go:'showcase/operator/wardex.html'},
     {label:'open: NexusFS deep dive', hint:'verifiable storage', go:'showcase/operator/nexusfs.html'},
     {label:'open: FlyLab browser bench', hint:'connectome pharmacology ↗', go:'https://minh.systems/FlyLab/', ext:true},
-    {label:'open: Ringjahr', hint:'tree-ring puzzle ↗', go:'https://minh.systems/Ringjahr/en/', ext:true},
     {label:'github: pinkysworld', hint:'external ↗', go:'https://github.com/pinkysworld', ext:true},
     {label:'scholar: publications', hint:'external ↗', go:'https://scholar.google.com/citations?user=6HheUI4AAAAJ', ext:true},
     {label:'orcid: 0000-0001-6834-4422', hint:'external ↗', go:'https://orcid.org/0000-0001-6834-4422', ext:true},
